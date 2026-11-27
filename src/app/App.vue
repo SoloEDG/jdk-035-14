@@ -15,6 +15,7 @@ const mapGuards = computed(() => session.value.guards.map((guard) => ({
   id: guard.route.id, cell: guard.cell, facing: guard.facing, mode: guard.mode, target: guard.target
 })));
 const visibility = computed(() => visibleCells(archive, mapGuards.value));
+const beliefs = computed(() => session.value.beliefs);
 
 function send(command: Command) {
   session.value = applyCommand(session.value, command);
@@ -51,7 +52,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
     </div>
     <div class="workspace-columns">
       <section class="board" aria-label="行动区">
-        <SceneMap :level="archive" :player="session.actor" :guards="mapGuards" :visibility="visibility"
+        <SceneMap :level="archive" :player="session.actor" :guards="mapGuards" :beliefs="beliefs" :visibility="visibility"
           :secured="session.objective.securedAt !== null" />
         <MapLegend />
         <PlayerControls :actor="session.actor" :finished="finished" @command="send" @stance="setStance" />
@@ -59,7 +60,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
       </section>
       <aside class="telemetry" aria-label="任务情报">
         <MissionPanel :objective="session.objective" />
-        <AlertPanel :readings="session.readings" />
+        <AlertPanel :beliefs="beliefs" />
         <PatrolPanel :guards="session.guards" />
         <EventLog :events="session.log" />
       </aside>

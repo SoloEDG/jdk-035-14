@@ -1,5 +1,5 @@
 import type { Cell, Direction } from "@/shared/grid";
-import type { GuardMode, GuardRoute, Level } from "@/shared/world";
+import type { GuardMode, GuardRoute, Level, RouteKind } from "@/shared/world";
 
 export interface Guard {
   readonly route: GuardRoute;
@@ -9,6 +9,8 @@ export interface Guard {
   readonly nextPoint: number;
   readonly target: Cell | null;
   readonly searchLeft: number;
+  /** 当前巡查目的地来自哪条怀疑路线，巡逻/返回时为 null */
+  readonly pursue: RouteKind | null;
 }
 
 export const modeLabels: Record<GuardMode, string> = {
@@ -23,6 +25,7 @@ export function createGuards(level: Level): Guard[] {
     mode: "patrol",
     nextPoint: 1 % route.points.length,
     target: null,
-    searchLeft: 0
+    searchLeft: 0,
+    pursue: null
   }));
 }

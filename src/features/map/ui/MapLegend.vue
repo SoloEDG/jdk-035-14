@@ -12,6 +12,8 @@ import { terrainRules } from "../model/terrain";
     <li><i class="legend-token mat" />{{ terrainRules.mat.label }}</li>
     <li><Cpu />档案核心</li>
     <li><Flag />撤离点</li>
-    <li><Radio />调查点</li>
+    <li><Radio />巡查目的地</li>
+    <li><i class="legend-token sight-pin-token" />视觉锚点</li>
+    <li><i class="legend-token sound-token" />声响候选</li>
   </ul>
 </template>

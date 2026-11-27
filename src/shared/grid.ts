@@ -17,6 +17,11 @@ export function sameCell(first: Cell, second: Cell) {
   return first.x === second.x && first.y === second.y;
 }
 
+/** 地图坐标标签，例如 (0,0) -> "A1"，与 SceneMap 的标尺一致 */
+export function cellLabel(cell: Cell) {
+  return `${String.fromCharCode(65 + cell.y)}${cell.x + 1}`;
+}
+
 export function addCell(cell: Cell, offset: Cell): Cell {
   return { x: cell.x + offset.x, y: cell.y + offset.y };
 }
